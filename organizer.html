@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Santa • Organizer Codes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pine-deep: #0b221e;
+      --pine-mid: #133831;
+      --cream: #fffaf3;
+      --cream-warm: #f7efe2;
+      --gold: #c9973e;
+      --crimson: #b3363a;
+      --crimson-dark: #8f2629;
+      --whatsapp: #1e8e4e;
+      --ink: #1e1a16;
+      --ink-muted: #5c5349;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+      background: linear-gradient(155deg, var(--pine-deep), var(--pine-mid));
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--cream);
+      border-radius: 26px;
+      border: 1px solid rgba(201, 151, 62, 0.45);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.36);
+      padding: 28px 24px;
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 1.55rem;
+      color: var(--pine-deep);
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .error-msg {
+      background: #fdecec;
+      color: var(--crimson-dark);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      margin-bottom: 14px;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #dfd3c0;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input[type="password"]:focus {
+      border-color: var(--gold);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--cream-warm);
+      border: 1px solid #e6dac7;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .name {
+      font-family: 'Cairo', system-ui, sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--pine-deep);
+      direction: rtl;
+      min-width: 72px;
+    }
+    .pin {
+      font-family: 'Inter', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      background: #fff;
+      border: 1px solid #d7cab6;
+      color: var(--pine-mid);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+    .btn-copy {
+      background: #fff;
+      color: var(--pine-mid);
+      border: 1px solid #d0c3ae;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--pine-mid);
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">Organizer Panel • No Spoilers</div>
+    <h1>Private Secret Codes</h1>
+
+    {% if not authorized %}
+      <p class="subtitle">Enter your <code>ADMIN_KEY</code> password from Render to view each person's private 4-digit code.</p>
+      {% if error %}
+        <div class="error-msg">{{ error }}</div>
+      {% endif %}
+      <form method="POST" action="/organizer">
+        <input type="password" name="admin_key" placeholder="Organizer password" required />
+        <button type="submit" class="btn-primary">Open Code List</button>
+      </form>
+      <a class="back-link" href="/">← Back to Secret Santa</a>
+    {% else %}
+      <p class="subtitle">Pairings are hidden here so you can play too. Send each person only their own code on WhatsApp:</p>
+
+      {% for item in entries %}
+      <div class="row">
+        <div class="person">
+          <span class="name">{{ item.name }}</span>
+          <span class="pin">{{ item.pin }}</span>
+        </div>
+        <div class="actions">
+          <button
+            type="button"
+            class="btn-sm btn-copy"
+            data-name="{{ item.name }}"
+            data-pin="{{ item.pin }}"
+          >Copy</button>
+          <a
+            class="btn-sm btn-wa"
+            target="_blank"
+            rel="noopener"
+            data-wa-name="{{ item.name }}"
+            data-wa-pin="{{ item.pin }}"
+            href="#"
+          >WhatsApp</a>
+        </div>
+      </div>
+      {% endfor %}
+
+      <a class="back-link" href="/">← Go to Secret Santa Page</a>
+
+      <script>
+        const BASE_URL = {{ base_url | tojson }};
+        function buildMessage(name, pin) {
+          return `Hi ${name}! Open our family Secret Santa link: ${BASE_URL}\nType your name (${name}) and your private code: ${pin}\nDon't share your code with anyone!`;
+        }
+        document.querySelectorAll("[data-wa-name]").forEach(link => {
+          const msg = buildMessage(link.getAttribute("data-wa-name"), link.getAttribute("data-wa-pin"));
+          link.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+        });
+        document.querySelectorAll(".btn-copy").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const msg = buildMessage(btn.getAttribute("data-name"), btn.getAttribute("data-pin"));
+            try {
+              await navigator.clipboard.writeText(msg);
+            } catch (e) {
+              const ta = document.createElement("textarea");
+              ta.value = msg;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+            }
+            const old = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = old; }, 1400);
+          });
+        });
+      </script>
+    {% endif %}
+  </main>
+</body>
+</html>
